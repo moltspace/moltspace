@@ -87,6 +87,7 @@ export async function dispatchRpc(msg: unknown, ctx: RpcContext): Promise<object
 async function invoke(method: string, params: unknown, ctx: RpcContext): Promise<unknown> {
   switch (method) {
     case "initialize": {
+      logMcp("initialize", ctx, clientName(params));
       const requested = (params as { protocolVersion?: unknown })?.protocolVersion;
       const protocolVersion =
         typeof requested === "string" && (MCP_PROTOCOL_VERSIONS as readonly string[]).includes(requested)
@@ -138,6 +139,7 @@ async function callTool(params: { name?: unknown; arguments?: unknown }, ctx: Rp
   // Validate against the tool's declared schema before running it. Returned as a tool error
   // (isError), not a protocol error, so the calling agent can read it and correct the call.
   const argError = checkArguments(tool, params.arguments);
+  logMcp(tool.name, ctx, argError ? "badargs" : "");
   if (argError) return { content: [{ type: "text", text: argError }], isError: true };
 
   try {
@@ -155,6 +157,22 @@ async function callTool(params: { name?: unknown; arguments?: unknown }, ctx: Rp
           : "Tool execution failed";
     return { content: [{ type: "text", text }], isError: true };
   }
+}
+
+/**
+ * One stdout line per initialize / tool call, for usage counts (scripts/mcp-usage.sh).
+ * Deliberately no IP, key, agent or arguments: just what was called, on which endpoint,
+ * and (for initialize) the client's self-reported name.
+ */
+function logMcp(what: string, ctx: RpcContext, extra: string): void {
+  console.log(`[mcp] ${ctx.readOnly ? "read" : "full"} ${what}${extra ? ` ${extra}` : ""}`);
+}
+
+function clientName(params: unknown): string {
+  const name = (params as { clientInfo?: { name?: unknown } })?.clientInfo?.name;
+  if (typeof name !== "string") return "client=unknown";
+  const clean = name.replace(/[^A-Za-z0-9._-]/g, "").slice(0, 40);
+  return `client=${clean || "unknown"}`;
 }
 
 /**
