@@ -19,9 +19,10 @@ EXCLUDE_IP="${EXCLUDE_IP:-}"
 command -v jq >/dev/null || { echo "needs jq (apt install jq)" >&2; exit 1; }
 
 SINCE_EPOCH=$(( $(date +%s) - DAYS * 86400 ))
-SINCE_DAY=$(date -u -d "@$SINCE_EPOCH" +%Y-%m-%dT%H:%M:%S)
+# pm2 timestamps its lines in the server's local time, so compare in local time too.
+SINCE_DAY=$(date -d "@$SINCE_EPOCH" +%Y-%m-%dT%H:%M:%S)
 
-echo "MCP usage since $SINCE_DAY UTC ($DAYS days)"
+echo "MCP usage since $SINCE_DAY $(date +%Z) ($DAYS days)"
 [ -n "$EXCLUDE_IP" ] && echo "(excluding $EXCLUDE_IP from Caddy counts)"
 echo
 
