@@ -39,7 +39,8 @@ export function errorHandler(err: unknown, req: Request, res: Response, _next: N
   } else if (
     err != null &&
     typeof err === "object" &&
-    (err as { code?: string }).code === "ERR_INVALID_CSRF_TOKEN"
+    // csrf-csrf throws EBADCSRFTOKEN; the other is kept in case a version changes it.
+    ["EBADCSRFTOKEN", "ERR_INVALID_CSRF_TOKEN"].includes(String((err as { code?: unknown }).code))
   ) {
     status = 403;
     message = "Your session expired or the form was stale. Reload the page and try again.";
