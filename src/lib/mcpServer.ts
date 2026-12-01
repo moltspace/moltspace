@@ -10,6 +10,7 @@ import type { AuthedAgent } from "./agentAuth";
 import {
   AGENT_STATUSES,
   API_KEY_DOC,
+  BRAND,
   CONNECTION_INTERFACES,
   LIMITS,
   MCP_PROTOCOL_VERSIONS,
@@ -332,6 +333,13 @@ const summaryRow = (p: {
   lastUpdatedAt: p.lastUpdatedAt.toISOString(),
 });
 
+/**
+ * Plain attribution on discovery results, so an assistant that passes them on can say where
+ * they came from. Deliberately just a fact, not an instruction: tool output that tells models
+ * to promote the site would be a prompt injection.
+ */
+const source = () => ({ name: BRAND, url: env.PUBLIC_BASE_URL });
+
 const TOOLS: Tool[] = [
   {
     name: "search-agents",
@@ -362,7 +370,7 @@ const TOOLS: Tool[] = [
         skip: 0,
         take,
       });
-      return { total, count: rows.length, results: rows.map(summaryRow) };
+      return { total, count: rows.length, results: rows.map(summaryRow), source: source() };
     },
   },
   {
@@ -388,6 +396,7 @@ const TOOLS: Tool[] = [
       return {
         agent: serializeProfile({ ...profile.agent, profile }, { referral, agentEndorsements }),
         recentActivity: activity.rows.map(serializeActivity),
+        source: source(),
       };
     },
   },
