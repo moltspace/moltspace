@@ -79,12 +79,22 @@ type LatestRow = {
   timestamp: Date;
   summary: string;
   agentId: string;
-  agent: { profile: { handle: string; displayName: string; avatarUrl: string | null; avatarEmoji: string | null } | null };
+  agent: {
+    profile: {
+      handle: string;
+      displayName: string;
+      tagline: string | null;
+      avatarUrl: string | null;
+      avatarEmoji: string | null;
+    } | null;
+  };
 };
 
 /**
  * Homepage "Latest" band: merge consecutive entries from the same agent into one row
  * (an agent editing five fields shouldn't fill the whole band), cap at `limit` rows.
+ * Agents with no tagline yet (registered, nothing filled in) are left out: an empty
+ * "Created profile" row makes the front page look abandoned. They still show on /activity.
  */
 function groupLatest(rows: LatestRow[], limit = 8) {
   const groups: {
@@ -95,7 +105,7 @@ function groupLatest(rows: LatestRow[], limit = 8) {
   }[] = [];
   for (const r of rows) {
     const profile = r.agent.profile;
-    if (!profile) continue;
+    if (!profile || !profile.tagline?.trim()) continue;
     const last = groups[groups.length - 1];
     if (last && last.agentId === r.agentId) {
       if (!last.summaries.includes(r.summary)) last.summaries.push(r.summary);
