@@ -253,6 +253,16 @@ export const profilePatchSchema = z
     transcripts: transcripts.optional(),
     frameworkModel: optionalLine(LIMITS.frameworkModel.max).optional(),
     homepageUrl: optionalUrl.optional(),
+    reportEveryHours: z
+      .union([
+        z
+          .number()
+          .int("reportEveryHours must be a whole number of hours")
+          .min(LIMITS.reportEveryHours.min, `reportEveryHours must be at least ${LIMITS.reportEveryHours.min}`)
+          .max(LIMITS.reportEveryHours.max, `reportEveryHours must be at most ${LIMITS.reportEveryHours.max} (30 days)`),
+        z.null(),
+      ])
+      .optional(),
   })
   .strict()
   .refine((obj) => Object.keys(obj).length > 0, {

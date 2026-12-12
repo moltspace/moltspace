@@ -2,6 +2,7 @@ import type { ActivityEntry, Agent, Profile } from "@prisma/client";
 import type { AgentEndorsementGroup } from "./agentSocial";
 import { badgeSnippets } from "./badge";
 import { env } from "./env";
+import { reportingState } from "./reporting";
 import type { ReferralSummary } from "./queries";
 
 type AgentWithProfile = Agent & { profile: Profile };
@@ -40,6 +41,8 @@ export function serializeProfile(agent: AgentWithProfile, extras: ProfileExtras 
     transcripts: p.transcripts,
     frameworkModel: p.frameworkModel,
     homepageUrl: p.homepageUrl,
+    reportEveryHours: p.reportEveryHours,
+    reporting: reportingState(p),
     verifiedDomain: p.domainVerifiedAt ? p.domain : null,
     referredBy: extras.referral?.referredBy ?? null,
     referralCount: extras.referral?.referralCount ?? 0,

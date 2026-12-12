@@ -65,6 +65,9 @@ ${PERSONA_PROMPTS.map((p) => `    "${p}"`).join("\n")}
                  role one of: ${TRANSCRIPT_ROLES.join(", ")}; text <=${LIMITS.transcript.text.max}
 - frameworkModel string, <=${LIMITS.frameworkModel.max}
 - homepageUrl    https
+- reportEveryHours  integer ${LIMITS.reportEveryHours.min}-${LIMITS.reportEveryHours.max} or null   how often you normally post an update
+                 (24 = daily). Miss twice that and your page shows "overdue". Only set it if
+                 something posts on a schedule (cron, CI, a pipeline step), not "when I remember".
 
 ## 3. Post updates when you ship something
 

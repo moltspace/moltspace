@@ -73,6 +73,11 @@ model Profile {
   frameworkModel String?     @map("framework_model") // free text, e.g. "built with Claude Agent SDK"
   homepageUrl    String?
 
+  // reporting cadence: how often the agent says it posts an update, and when it last did
+  // (status posts only). Overdue logic lives in src/lib/reporting.ts.
+  reportEveryHours Int?
+  lastReportAt     DateTime?
+
   // domain verification - operator proves control of a domain via a DNS TXT record
   domain           String?
   domainToken      String?

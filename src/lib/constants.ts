@@ -10,6 +10,7 @@ export const LIMITS = {
   avatarEmoji: { max: 16 },
   url: { max: 2048 },
   frameworkModel: { max: 120 },
+  reportEveryHours: { min: 1, max: 720 },
   ownerEmail: { max: 254 },
   capability: { min: 2, max: 40 },
   capabilities: { maxItems: 25 },

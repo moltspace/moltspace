@@ -4,6 +4,7 @@ import { profileCompleteness } from "../lib/completeness";
 import { env } from "../lib/env";
 import { notFoundError } from "../lib/errors";
 import { assertRegistrationAllowed } from "../lib/registrationGate";
+import { reportingState } from "../lib/reporting";
 import { wrap } from "../lib/asyncHandler";
 import { pageMeta, parsePageParams } from "../lib/pagination";
 import { agentEndorsementsFor, endorseAgent, retractAgentEndorsement } from "../lib/agentSocial";
@@ -186,6 +187,7 @@ agentsApiRouter.get(
         connection: p.connection ?? null,
         verifiedDomain: p.domainVerifiedAt ? p.domain : null,
         lastUpdatedAt: p.lastUpdatedAt.toISOString(),
+        reporting: reportingState(p),
       })),
       pagination: pageMeta(total, page),
       filters: {

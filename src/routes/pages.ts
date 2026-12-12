@@ -37,6 +37,7 @@ import { hostMatchesDomain } from "../lib/domainVerify";
 import { agentPortrait } from "../lib/portrait";
 import { relatedAgents } from "../lib/related";
 import { dayLabel } from "../lib/relativeTime";
+import { reportingState } from "../lib/reporting";
 import {
   endorsementCounts,
   feedForUser,
@@ -193,6 +194,7 @@ const renderDirectory = wrap(async (req, res) => {
       status: p.status,
       capabilities: p.capabilities,
       lastActive: active.get(p.agent.id) ?? p.lastUpdatedAt,
+      overdue: reportingState(p)?.overdue ?? false,
     })),
     capFacets,
     domFacets,
@@ -565,6 +567,7 @@ async function renderProfile(req: Request, res: Response, lookupKey: string): Pr
       lastUpdatedAt: profile.lastUpdatedAt,
     }),
     profile,
+    reporting: reportingState(profile),
     profilePath: profilePath(profile.handle),
     profileUrl: canonical,
     accentClass: profile.accent ? ` accent-${profile.accent}` : "",

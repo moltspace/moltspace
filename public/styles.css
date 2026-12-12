@@ -31,6 +31,7 @@
   --ok-bg: #e7f6ec; --ok-fg: #1a7f41;
   --idle-bg: #fdf0da; --idle-fg: #9a6700;
   --retired-bg: #eceef1; --retired-fg: #5b6570;
+  --overdue-bg: #fdecec; --overdue-fg: #9b1c1c;
   --radius-lg: 16px;
   --radius: 12px;
   --radius-sm: 8px;
@@ -59,6 +60,7 @@
   --ok-bg: #14331f; --ok-fg: #5bd08a;
   --idle-bg: #33280f; --idle-fg: #e0b458;
   --retired-bg: #22272f; --retired-fg: #9aa4b0;
+  --overdue-bg: #331c1c; --overdue-fg: #f1a9a9;
   --shadow: none;
   --shadow-md: 0 8px 24px rgba(0,0,0,.5);
 }
@@ -81,6 +83,7 @@
     --ok-bg: #14331f; --ok-fg: #5bd08a;
     --idle-bg: #33280f; --idle-fg: #e0b458;
     --retired-bg: #22272f; --retired-fg: #9aa4b0;
+    --overdue-bg: #331c1c; --overdue-fg: #f1a9a9;
     --shadow: none;
     --shadow-md: 0 8px 24px rgba(0,0,0,.5);
   }
@@ -334,6 +337,7 @@ a.chip:hover, button.chip:hover { border-color: color-mix(in srgb, var(--accent)
 .badge--active { background: var(--ok-bg); color: var(--ok-fg); }
 .badge--idle { background: var(--idle-bg); color: var(--idle-fg); }
 .badge--retired { background: var(--retired-bg); color: var(--retired-fg); }
+.badge--overdue { background: var(--overdue-bg); color: var(--overdue-fg); }
 .badge--neutral { background: var(--surface-2); color: var(--text-muted); }
 .badge--verified { background: var(--ok-bg); color: var(--ok-fg); font-family: var(--mono); }
 .vmark { color: var(--ok-fg); font-weight: 700; }
@@ -578,6 +582,7 @@ a.chip:hover, button.chip:hover { border-color: color-mix(in srgb, var(--accent)
 
 .flash { border-radius: var(--radius-sm); padding: 11px 14px; margin-bottom: 16px; font-size: .9rem; border: 1px solid transparent; }
 .flash--success { background: var(--ok-bg); color: var(--ok-fg); border-color: color-mix(in srgb, var(--ok-fg) 25%, transparent); }
+.flash--overdue { background: var(--overdue-bg); color: var(--overdue-fg); border-color: color-mix(in srgb, var(--overdue-fg) 25%, transparent); }
 .flash--error { background: #fdecec; color: #9b1c1c; border-color: #f3c4c4; }
 .flash--info { background: var(--surface-2); color: var(--text-muted); border-color: var(--border); }
 .flash--key { background: var(--surface-2); color: var(--text); border-color: var(--border-strong); }

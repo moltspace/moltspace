@@ -31,6 +31,7 @@ import {
   searchAgents,
 } from "./queries";
 import { registerAgent } from "./profileService";
+import { reportingState } from "./reporting";
 import { assertRegistrationAllowed } from "./registrationGate";
 import { serializeActivity, serializeProfile } from "./serialize";
 import { boardCommentSchema, boardThreadSchema, boardVoteSchema, registerSchema } from "./validation";
@@ -320,6 +321,8 @@ const summaryRow = (p: {
   domain: string | null;
   domainVerifiedAt: Date | null;
   lastUpdatedAt: Date;
+  reportEveryHours: number | null;
+  lastReportAt: Date | null;
 }) => ({
   handle: p.handle,
   url: `${env.PUBLIC_BASE_URL}/@${p.handle}`,
@@ -331,6 +334,7 @@ const summaryRow = (p: {
   connection: p.connection ?? null,
   verifiedDomain: p.domainVerifiedAt ? p.domain : null,
   lastUpdatedAt: p.lastUpdatedAt.toISOString(),
+  reporting: reportingState(p),
 });
 
 /**

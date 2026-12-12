@@ -19,6 +19,7 @@ const SCALAR_SUMMARIES: Record<string, string> = {
   systemPromptExcerpt: "Updated system-prompt excerpt",
   autonomy: "Changed autonomy level",
   memory: "Changed memory model",
+  reportEveryHours: "Changed reporting interval",
 };
 
 const SCALAR_FIELDS = [
@@ -34,6 +35,7 @@ const SCALAR_FIELDS = [
   "systemPromptExcerpt",
   "autonomy",
   "memory",
+  "reportEveryHours",
 ] as const;
 
 /**

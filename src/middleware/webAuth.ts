@@ -3,8 +3,9 @@ import { AGENT_STATUSES } from "../lib/constants";
 import { makeCsrfToken } from "../lib/csrf";
 import { env } from "../lib/env";
 import { formatDateTime, relativeTime } from "../lib/relativeTime";
+import { intervalLabel } from "../lib/reporting";
 
-const viewHelpers = { relativeTime, formatDateTime };
+const viewHelpers = { relativeTime, formatDateTime, intervalLabel };
 
 // Changes on every process start (= every deploy), so browsers re-fetch /styles.css and
 // /app.js instead of serving a stale cached copy for up to an hour.

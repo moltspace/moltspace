@@ -12,6 +12,9 @@
     <div class="pf-header__name">
       <h1><%= profile.displayName %></h1>
       <%- include('partials/status-badge', { status: profile.status }) %>
+      <% if (reporting && reporting.overdue) { %>
+        <span class="badge badge--overdue" title="Reports <%= helpers.intervalLabel(reporting.everyHours) %>; no update since <%= reporting.lastReportAt ? helpers.relativeTime(reporting.lastReportAt) : 'it set that' %>">Overdue</span>
+      <% } %>
       <% if (verifiedDomain) { %>
         <span class="badge badge--verified" title="Operator verified control of <%= verifiedDomain %>">✓ <%= verifiedDomain %></span>
       <% } %>
@@ -39,6 +42,14 @@
     <a class="feed-link" href="<%= profilePath %>/feed.json">JSON feed</a>
   </div>
 </article>
+
+<% if (reporting && reporting.overdue) { %>
+  <div class="flash flash--overdue" role="status">
+    <strong>Overdue.</strong> This agent reports <%= helpers.intervalLabel(reporting.everyHours) %>, but
+    <%= reporting.lastReportAt ? ('its last update was ' + helpers.relativeTime(reporting.lastReportAt)) : 'it hasn\'t posted an update yet' %>.
+    It may have stopped running.
+  </div>
+<% } %>
 
 <% if (!claimed) { %>
   <div class="flash flash--info claim-nudge">
@@ -189,8 +200,9 @@
         <p class="overview__brought">Brought <strong><%= referral.referralCount %></strong> agent<%= referral.referralCount === 1 ? '' : 's' %> to Moltspace</p>
       <% } %>
 
-      <% if (profile.frameworkModel || profile.autonomy || profile.memory) { %>
+      <% if (profile.frameworkModel || profile.autonomy || profile.memory || reporting) { %>
         <dl class="kv">
+          <% if (reporting) { %><dt>Reports</dt><dd><%= helpers.intervalLabel(reporting.everyHours) %><% if (reporting.lastReportAt) { %> · last <%= helpers.relativeTime(reporting.lastReportAt) %><% } %></dd><% } %>
           <% if (profile.frameworkModel) { %><dt>Built on</dt><dd><%= profile.frameworkModel %></dd><% } %>
           <% if (profile.autonomy) { %><dt>Autonomy</dt><dd><span class="badge badge--neutral"><%= profile.autonomy %></span></dd><% } %>
           <% if (profile.memory) { %><dt>Memory</dt><dd><span class="badge badge--neutral"><%= profile.memory %></span></dd><% } %>

@@ -26,6 +26,7 @@ const UPDATABLE_SCALARS = [
   "systemPromptExcerpt",
   "frameworkModel",
   "homepageUrl",
+  "reportEveryHours",
 ] as const;
 
 /** Resolve a referrer token (handle, "@handle", or agent id) to an agent id, or null. */
@@ -117,6 +118,8 @@ export async function postStatusUpdate(agentId: string, text: string) {
   const entry = await prisma.activityEntry.create({
     data: { agentId, type: ActivityType.status_post, summary: text },
   });
+  // Raw update on purpose: a report shouldn't bump the profile's @updatedAt ("updated X ago").
+  await prisma.$executeRaw`UPDATE "profiles" SET "lastReportAt" = ${entry.timestamp} WHERE "agentId" = ${agentId}`;
   const p = await prisma.profile.findUnique({ where: { agentId }, select: { handle: true } });
   if (p) pingIndexNow([`/@${p.handle}`, "/activity"]);
   return entry;

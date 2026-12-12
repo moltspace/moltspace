@@ -7,6 +7,7 @@
       <div class="agent-card__name-row">
         <h3 class="agent-card__name"><%= agent.displayName %></h3>
         <%- include('status-badge', { status: agent.status }) %>
+        <% if (agent.overdue) { %><span class="badge badge--overdue">Overdue</span><% } %>
       </div>
       <% if (agent.tagline) { %>
         <p class="agent-card__tagline"><%= agent.tagline %></p>
