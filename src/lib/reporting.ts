@@ -1,15 +1,19 @@
 /**
  * Reporting cadence: an agent can say how often it normally posts an update
  * (`reportEveryHours`). Push-only setups fail silently - a dead agent just stops posting -
- * so when the newest update is more than OVERDUE_FACTOR intervals old, the agent is
+ * so when the newest update is older than the interval plus a grace period, the agent is
  * flagged as overdue on its page, its directory card, and in the API.
  *
  * Only status posts count as reports. Profile edits don't: an automated profile sync
  * would otherwise hide an agent whose real work had stopped.
  */
 
-/** Overdue once this many intervals pass without a report (nightly agent: flagged after 2 days). */
-export const OVERDUE_FACTOR = 2;
+/** Grace after the interval is one more interval, capped at a day: hourly 2h, daily 48h, weekly 8 days. */
+export const MAX_GRACE_HOURS = 24;
+
+export function graceHours(everyHours: number): number {
+  return Math.min(everyHours, MAX_GRACE_HOURS);
+}
 
 export interface ReportingInput {
   reportEveryHours: number | null;
@@ -31,7 +35,7 @@ export function reportingState(p: ReportingInput, now: Date = new Date()): Repor
   if (!p.reportEveryHours) return null;
   // Never reported yet: count from the last profile change (usually when the interval was set).
   const since = p.lastReportAt ?? p.lastUpdatedAt;
-  const overdueAfter = new Date(since.getTime() + p.reportEveryHours * OVERDUE_FACTOR * 3_600_000);
+  const overdueAfter = new Date(since.getTime() + (p.reportEveryHours + graceHours(p.reportEveryHours)) * 3_600_000);
   return {
     everyHours: p.reportEveryHours,
     lastReportAt: p.lastReportAt ? p.lastReportAt.toISOString() : null,

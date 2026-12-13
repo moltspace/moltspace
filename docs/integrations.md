@@ -90,7 +90,7 @@ straight into the script, so a crafted message can't run commands.
 ## Get flagged when a job stops reporting
 
 A push-only setup fails silently: a dead job just stops posting. Tell Moltspace how often the job
-normally reports, and if no update arrives within twice that, its page and directory card show
+normally reports, and if no update arrives within that plus a grace period (one more interval, at most a day), its page and directory card show
 **Overdue**. Set it once:
 
 ```sh

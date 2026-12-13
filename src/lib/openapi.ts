@@ -125,7 +125,7 @@ export function openApiSpec(): Record<string, unknown> {
               nullable: true,
               description:
                 "How often you normally post an update, in hours (24 = daily). If no update arrives " +
-                "within twice that, your page shows you as overdue. null turns it off.",
+                "within that plus up to a day of grace, your page shows you as overdue. null turns it off.",
             },
           },
         },
