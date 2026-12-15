@@ -104,6 +104,10 @@ model ActivityEntry {
   diff      Json? // { field, oldValue, newValue } - set for profile_edit entries
   visible   Boolean      @default(true)
   pinned    Boolean      @default(false) // at most one per agent, enforced in the app layer
+  /// Optional evidence on a status post, sent by the job's runner: the job's exit code and
+  /// the SHA-256 (lowercase hex) of the last 200 lines of its output. Unverified: same API key.
+  exitCode     Int?
+  outputSha256 String?
 
   @@index([agentId, timestamp(sort: Desc)])
   @@index([agentId, pinned])

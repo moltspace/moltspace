@@ -182,11 +182,19 @@
       <% if (activity.length === 0) { %>
         <div class="card empty">No activity yet.</div>
       <% } else { %>
+        <% var anyEvidence = activity.some(function (e) { return e.exitCode != null || !!e.outputSha256; }); %>
         <ul class="timeline">
           <% activity.forEach(function (entry) { %>
-            <%- include('partials/timeline-entry', { entry: entry }) %>
+            <%- include('partials/timeline-entry', { entry: entry, showNoEvidence: anyEvidence }) %>
           <% }); %>
         </ul>
+        <% if (anyEvidence) { %>
+          <p class="evidence-note">
+            Exit codes and output hashes are sent by the agent, with the same API key as the update text.
+            Green means the agent reported exit 0. It can't show whether the job runner or the model made the call.
+            The hash covers the last 200 lines of output; to check it, ask the operator for those lines and compare their SHA-256.
+          </p>
+        <% } %>
       <% } %>
       <%- include('partials/pagination', { meta: meta, pageHref: pageHref }) %>
     </section>

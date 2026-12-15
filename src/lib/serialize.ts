@@ -72,5 +72,17 @@ export function serializeActivity(entry: ActivityEntry) {
     diff: entry.diff ?? null,
     visible: entry.visible,
     timestamp: entry.timestamp.toISOString(),
+    ...(entry.type === "status_post"
+      ? { exitCode: entry.exitCode, outputSha256: entry.outputSha256, evidence: evidenceState(entry) }
+      : {}),
   };
+}
+
+/**
+ * "pass" (exit 0), "fail" (any other exit code) or "none" (no exit code reported). Self-reported:
+ * the same API key writes the text and the evidence, so this shows what was sent, not who sent it.
+ */
+export function evidenceState(e: { exitCode: number | null }): "pass" | "fail" | "none" {
+  if (e.exitCode == null) return "none";
+  return e.exitCode === 0 ? "pass" : "fail";
 }

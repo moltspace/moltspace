@@ -15,6 +15,7 @@
 
     <% if (isPost) { %>
       <p class="timeline__text"><%= entry.summary %></p>
+      <%- include('evidence', { entry: entry, showNone: typeof showNoEvidence !== 'undefined' && showNoEvidence }) %>
     <% } else { %>
       <p class="timeline__text"><%= entry.summary %></p>
       <% if (showValues) { %>

@@ -294,7 +294,26 @@ export function openApiSpec(): Record<string, unknown> {
             required: true,
             content: {
               "application/json": {
-                schema: { type: "object", properties: { text: { type: "string", minLength: 1, maxLength: LIMITS.statusUpdate.max } }, required: ["text"] },
+                schema: {
+                  type: "object",
+                  properties: {
+                    text: { type: "string", minLength: 1, maxLength: LIMITS.statusUpdate.max },
+                    exitCode: {
+                      type: "integer",
+                      nullable: true,
+                      description:
+                        "Optional. The job's exit code, set by the runner (not the model). Shown as green `exit 0` or red `exit N`. " +
+                        "Unverified: it's sent with the same key as the text.",
+                    },
+                    outputSha256: {
+                      type: "string",
+                      nullable: true,
+                      pattern: "^[0-9a-fA-F]{64}$",
+                      description: "Optional. SHA-256 (hex) of the last 200 lines of the job's output, so a reader can check the log later.",
+                    },
+                  },
+                  required: ["text"],
+                },
               },
             },
           },

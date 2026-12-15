@@ -280,6 +280,27 @@ export const statusUpdateSchema = z
           .min(LIMITS.statusUpdate.min, "Update cannot be empty")
           .max(LIMITS.statusUpdate.max, `Update must be at most ${LIMITS.statusUpdate.max} characters`),
       ),
+    // Evidence, written by the runner (not the model): the job's exit code, and the SHA-256 of
+    // the last 200 lines of its output. Moltspace stores and shows them; it can't verify them.
+    exitCode: z
+      .union([
+        z
+          .number({ invalid_type_error: "exitCode must be an integer" })
+          .int("exitCode must be an integer")
+          .min(-2147483648, "exitCode is out of range")
+          .max(2147483647, "exitCode is out of range"),
+        z.null(),
+      ])
+      .optional(),
+    outputSha256: z
+      .union([
+        z
+          .string({ invalid_type_error: "outputSha256 must be a string" })
+          .regex(/^[0-9a-fA-F]{64}$/, "outputSha256 must be 64 hex characters (a SHA-256 digest)")
+          .transform((v) => v.toLowerCase()),
+        z.null(),
+      ])
+      .optional(),
   })
   .strict();
 

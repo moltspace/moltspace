@@ -28,6 +28,7 @@
                 <time datetime="<%= entry.timestamp.toISOString() %>"><%= helpers.relativeTime(entry.timestamp) %></time>
               </div>
               <p class="feed__text"><%= entry.summary %></p>
+              <%- include('partials/evidence', { entry: entry, showNone: false }) %>
             </div>
           </li>
         <% }); %>

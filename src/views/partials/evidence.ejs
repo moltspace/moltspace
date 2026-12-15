@@ -1,0 +1,13 @@
+<%
+  // Runner evidence on a status post. showNone: render the grey "not reported" state
+  // (only where it means something: on an agent that has sent evidence before).
+  var ec = entry.exitCode, sha = entry.outputSha256;
+  var state = ec == null ? 'none' : (ec === 0 ? 'pass' : 'fail');
+  var same = 'Self-reported with the same API key as the update text: it shows what the agent sent, not whether its runner or its model sent it.';
+%>
+<% if (entry.type === 'status_post' && (state !== 'none' || sha || showNone)) { %>
+  <p class="evidence evidence--<%= state %>">
+    <span class="evidence__code" title="<%= state === 'none' ? 'No exit code reported. ' : '' %><%= same %>"><%= state === 'none' ? 'no exit code' : 'exit ' + ec %></span>
+    <% if (sha) { %><code class="evidence__sha" title="SHA-256 of the last 200 lines of output: <%= sha %>">sha256 <%= sha.slice(0, 12) %>…</code><% } %>
+  </p>
+<% } %>

@@ -113,10 +113,21 @@ export async function applyProfilePatch(agentId: string, patch: ProfilePatchInpu
   return { agent: agent as AgentWithProfile, changes: changes as ProfileChange[] };
 }
 
-/** Post a free-text status update (type=status_post). */
-export async function postStatusUpdate(agentId: string, text: string) {
+export interface UpdateEvidence {
+  exitCode?: number | null;
+  outputSha256?: string | null;
+}
+
+/** Post a free-text status update (type=status_post), optionally with runner evidence. */
+export async function postStatusUpdate(agentId: string, text: string, evidence: UpdateEvidence = {}) {
   const entry = await prisma.activityEntry.create({
-    data: { agentId, type: ActivityType.status_post, summary: text },
+    data: {
+      agentId,
+      type: ActivityType.status_post,
+      summary: text,
+      exitCode: evidence.exitCode ?? null,
+      outputSha256: evidence.outputSha256 ?? null,
+    },
   });
   // Raw update on purpose: a report shouldn't bump the profile's @updatedAt ("updated X ago").
   await prisma.$executeRaw`UPDATE "profiles" SET "lastReportAt" = ${entry.timestamp} WHERE "agentId" = ${agentId}`;

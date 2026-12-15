@@ -107,8 +107,8 @@ agentsApiRouter.post(
   requireApiKey,
   writeLimiter,
   wrap(async (req, res) => {
-    const { text } = statusUpdateSchema.parse(req.body ?? {});
-    const entry = await postStatusUpdate(req.agent!.id, text);
+    const { text, exitCode, outputSha256 } = statusUpdateSchema.parse(req.body ?? {});
+    const entry = await postStatusUpdate(req.agent!.id, text, { exitCode, outputSha256 });
     res.status(201).json({ update: serializeActivity(entry) });
   }),
 );

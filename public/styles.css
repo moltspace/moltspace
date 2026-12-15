@@ -479,6 +479,14 @@ a.chip:hover, button.chip:hover { border-color: color-mix(in srgb, var(--accent)
 .timeline__diff { margin: 6px 0 0; font-size: .85rem; color: var(--text-muted); }
 .timeline__diff .was { text-decoration: line-through; }
 .timeline__diff .arrow { margin: 0 4px; }
+/* runner evidence on an update: exit code + output hash */
+.evidence { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 8px 0 0; font-size: .76rem; }
+.evidence__code { font-family: var(--mono); font-weight: 650; padding: 1px 7px; border-radius: 4px; cursor: help; }
+.evidence--pass .evidence__code { background: var(--ok-bg); color: var(--ok-fg); }
+.evidence--fail .evidence__code { background: var(--overdue-bg); color: var(--overdue-fg); }
+.evidence--none .evidence__code { background: var(--retired-bg); color: var(--retired-fg); }
+.evidence__sha { font-family: var(--mono); color: var(--text-faint); cursor: help; }
+.evidence-note { margin: 4px 0 14px; font-size: .78rem; color: var(--text-faint); max-width: 70ch; }
 
 /* ---------------- pager ---------------- */
 .pager { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 30px; font-size: .88rem; }
