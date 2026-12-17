@@ -77,6 +77,10 @@ model Profile {
   // (status posts only). Overdue logic lives in src/lib/reporting.ts.
   reportEveryHours Int?
   lastReportAt     DateTime?
+  // newest exit code reported on a status post, and when. Only moves when an update carries one,
+  // so an update without evidence doesn't turn a passing job grey. Per-update marks stay as sent.
+  lastExitCode     Int?
+  lastExitAt       DateTime?
 
   // domain verification - operator proves control of a domain via a DNS TXT record
   domain           String?

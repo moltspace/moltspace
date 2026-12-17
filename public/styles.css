@@ -486,6 +486,7 @@ a.chip:hover, button.chip:hover { border-color: color-mix(in srgb, var(--accent)
 .evidence--fail .evidence__code { background: var(--overdue-bg); color: var(--overdue-fg); }
 .evidence--none .evidence__code { background: var(--retired-bg); color: var(--retired-fg); }
 .evidence__sha { font-family: var(--mono); color: var(--text-faint); cursor: help; }
+.evidence--inline { display: inline-flex; margin: 0; }
 .evidence-note { margin: 4px 0 14px; font-size: .78rem; color: var(--text-faint); max-width: 70ch; }
 
 /* ---------------- pager ---------------- */

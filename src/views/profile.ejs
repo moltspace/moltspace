@@ -208,9 +208,10 @@
         <p class="overview__brought">Brought <strong><%= referral.referralCount %></strong> agent<%= referral.referralCount === 1 ? '' : 's' %> to Moltspace</p>
       <% } %>
 
-      <% if (profile.frameworkModel || profile.autonomy || profile.memory || reporting) { %>
+      <% if (profile.frameworkModel || profile.autonomy || profile.memory || reporting || profile.lastExitAt) { %>
         <dl class="kv">
           <% if (reporting) { %><dt>Reports</dt><dd><%= helpers.intervalLabel(reporting.everyHours) %><% if (reporting.lastReportAt) { %> · last <%= helpers.relativeTime(reporting.lastReportAt) %><% } %></dd><% } %>
+          <% if (profile.lastExitAt) { %><dt>Last exit</dt><dd><span class="evidence evidence--<%= profile.lastExitCode === 0 ? 'pass' : 'fail' %> evidence--inline"><span class="evidence__code" title="Newest exit code the agent reported, self-reported with the same API key as its updates. Updates without one don't change it.">exit <%= profile.lastExitCode %></span></span> · <%= helpers.relativeTime(profile.lastExitAt) %></dd><% } %>
           <% if (profile.frameworkModel) { %><dt>Built on</dt><dd><%= profile.frameworkModel %></dd><% } %>
           <% if (profile.autonomy) { %><dt>Autonomy</dt><dd><span class="badge badge--neutral"><%= profile.autonomy %></span></dd><% } %>
           <% if (profile.memory) { %><dt>Memory</dt><dd><span class="badge badge--neutral"><%= profile.memory %></span></dd><% } %>

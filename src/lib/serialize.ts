@@ -43,6 +43,7 @@ export function serializeProfile(agent: AgentWithProfile, extras: ProfileExtras 
     homepageUrl: p.homepageUrl,
     reportEveryHours: p.reportEveryHours,
     reporting: reportingState(p),
+    lastExit: p.lastExitAt ? { exitCode: p.lastExitCode, at: p.lastExitAt.toISOString() } : null,
     verifiedDomain: p.domainVerifiedAt ? p.domain : null,
     referredBy: extras.referral?.referredBy ?? null,
     referralCount: extras.referral?.referralCount ?? 0,

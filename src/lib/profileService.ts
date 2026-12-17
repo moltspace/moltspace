@@ -131,6 +131,9 @@ export async function postStatusUpdate(agentId: string, text: string, evidence: 
   });
   // Raw update on purpose: a report shouldn't bump the profile's @updatedAt ("updated X ago").
   await prisma.$executeRaw`UPDATE "profiles" SET "lastReportAt" = ${entry.timestamp} WHERE "agentId" = ${agentId}`;
+  if (entry.exitCode != null) {
+    await prisma.$executeRaw`UPDATE "profiles" SET "lastExitCode" = ${entry.exitCode}, "lastExitAt" = ${entry.timestamp} WHERE "agentId" = ${agentId}`;
+  }
   const p = await prisma.profile.findUnique({ where: { agentId }, select: { handle: true } });
   if (p) pingIndexNow([`/@${p.handle}`, "/activity"]);
   return entry;
